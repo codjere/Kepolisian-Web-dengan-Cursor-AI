@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pelaporan Kepolisian - Laporan Aman & Terpercaya</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>LaporanPolisi</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Beranda</a>
+                <a href="#report" class="nav-link">Laporkan</a>
+                <a href="#track" class="nav-link">Lacak Laporan</a>
+                <a href="#about" class="nav-link">Tentang</a>
+                <div class="nav-auth" id="navAuth">
+                    <button class="btn btn-outline" id="loginBtn">Masuk</button>
+                    <button class="btn btn-primary" id="registerBtn">Daftar</button>
+                </div>
+                <div class="nav-user" id="navUser" style="display: none;">
+                    <div class="user-info">
+                        <span id="userName"></span>
+                        <button class="btn btn-outline" id="logoutBtn">Keluar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Laporkan Kejahatan dengan <span class="highlight">Mudah & Aman</span>
+                </h1>
+                <p class="hero-description">
+                    Sistem pelaporan kepolisian modern yang memungkinkan Anda melaporkan kejahatan secara online dengan cepat, aman, dan terpercaya. Tim kami siap membantu 24/7.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" id="reportNowBtn">
+                        <i class="fas fa-plus"></i>
+                        Laporkan Sekarang
+                    </button>
+                    <button class="btn btn-outline btn-large" id="trackReportBtn">
+                        <i class="fas fa-search"></i>
+                        Lacak Laporan
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">10,000+</div>
+                        <div class="stat-label">Laporan Diproses</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Tingkat Kepuasan</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Layanan Tersedia</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Laporan Online</h3>
+                    <p>Laporkan dari mana saja, kapan saja</p>
+                </div>
+                <div class="hero-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Data Aman</h3>
+                    <p>Informasi Anda terlindungi</p>
+                </div>
+                <div class="hero-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Respon Cepat</h3>
+                    <p>Tim kami merespon dalam 24 jam</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Section -->
+    <section id="report" class="report-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Laporkan Kejahatan</h2>
+                <p>Isi formulir di bawah ini untuk melaporkan kejahatan atau insiden</p>
+            </div>
+            
+            <div class="report-form-container">
+                <form id="reportForm" class="report-form" enctype="multipart/form-data">
+                    <div class="form-step active" data-step="1">
+                        <h3>Informasi Dasar</h3>
+                        <div class="form-group">
+                            <label for="title">Judul Laporan *</label>
+                            <input type="text" id="title" name="title" required placeholder="Contoh: Pencurian di Jalan Sudirman">
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Kategori Kejahatan *</label>
+                            <select id="category" name="category" required>
+                                <option value="">Pilih Kategori</option>
+                                <option value="theft">Pencurian</option>
+                                <option value="assault">Penganiayaan</option>
+                                <option value="fraud">Penipuan</option>
+                                <option value="vandalism">Vandalisme</option>
+                                <option value="domestic_violence">KDRT</option>
+                                <option value="traffic_violation">Pelanggaran Lalu Lintas</option>
+                                <option value="drug_related">Narkoba</option>
+                                <option value="cyber_crime">Kejahatan Cyber</option>
+                                <option value="missing_person">Orang Hilang</option>
+                                <option value="other">Lainnya</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="priority">Prioritas</label>
+                            <select id="priority" name="priority">
+                                <option value="medium">Sedang</option>
+                                <option value="high">Tinggi</option>
+                                <option value="urgent">Mendesak</option>
+                                <option value="low">Rendah</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-step" data-step="2">
+                        <h3>Detail Kejadian</h3>
+                        <div class="form-group">
+                            <label for="description">Deskripsi Lengkap *</label>
+                            <textarea id="description" name="description" required rows="5" placeholder="Jelaskan kejadian secara detail..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="incidentDate">Tanggal & Waktu Kejadian *</label>
+                            <input type="datetime-local" id="incidentDate" name="incidentDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-step" data-step="3">
+                        <h3>Lokasi Kejadian</h3>
+                        <div class="form-group">
+                            <label for="address">Alamat Lengkap *</label>
+                            <input type="text" id="address" name="address" required placeholder="Jalan, Nomor, RT/RW, Kelurahan">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">Kota/Kabupaten *</label>
+                                <input type="text" id="city" name="city" required placeholder="Jakarta Selatan">
+                            </div>
+                            <div class="form-group">
+                                <label for="district">Kecamatan *</label>
+                                <input type="text" id="district" name="district" required placeholder="Kebayoran Baru">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="coordinates">Koordinat (Opsional)</label>
+                            <div class="coordinates-input">
+                                <input type="number" id="lat" name="lat" placeholder="Latitude" step="any">
+                                <input type="number" id="lng" name="lng" placeholder="Longitude" step="any">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-step" data-step="4">
+                        <h3>Bukti & Kontak</h3>
+                        <div class="form-group">
+                            <label for="evidence">Upload Bukti (Maks 5 file, 10MB per file)</label>
+                            <input type="file" id="evidence" name="evidence" multiple accept="image/*,video/*,.pdf,.doc,.docx">
+                            <div class="file-preview" id="filePreview"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="isAnonymous" name="isAnonymous">
+                                <span class="checkmark"></span>
+                                Laporkan secara anonim
+                            </label>
+                        </div>
+                        <div class="form-group" id="contactInfo" style="display: none;">
+                            <label for="contactEmail">Email Kontak</label>
+                            <input type="email" id="contactEmail" name="contactEmail" placeholder="email@example.com">
+                            <label for="contactPhone">Nomor Telepon</label>
+                            <input type="tel" id="contactPhone" name="contactPhone" placeholder="08123456789">
+                        </div>
+                    </div>
+
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-outline" id="prevBtn" style="display: none;">Sebelumnya</button>
+                        <button type="button" class="btn btn-primary" id="nextBtn">Selanjutnya</button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">Kirim Laporan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Track Section -->
+    <section id="track" class="track-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Lacak Status Laporan</h2>
+                <p>Masukkan ID laporan untuk melihat status terbaru</p>
+            </div>
+            
+            <div class="track-form">
+                <div class="form-group">
+                    <input type="text" id="trackId" placeholder="Masukkan ID Laporan (contoh: RP-1234567890-0001)">
+                    <button class="btn btn-primary" id="trackBtn">Lacak</button>
+                </div>
+            </div>
+            
+            <div class="track-result" id="trackResult" style="display: none;">
+                <div class="track-card">
+                    <div class="track-header">
+                        <h3 id="trackTitle"></h3>
+                        <span class="status-badge" id="trackStatus"></span>
+                    </div>
+                    <div class="track-details">
+                        <div class="detail-item">
+                            <label>ID Laporan:</label>
+                            <span id="trackReportId"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Kategori:</label>
+                            <span id="trackCategory"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Tanggal Laporan:</label>
+                            <span id="trackDate"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Petugas Penanggung Jawab:</label>
+                            <span id="trackOfficer"></span>
+                        </div>
+                    </div>
+                    <div class="track-notes" id="trackNotes"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tentang Sistem Pelaporan</h2>
+                <p>Platform modern untuk pelaporan kejahatan yang aman dan terpercaya</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-lock"></i>
+                    <h3>Keamanan Data</h3>
+                    <p>Data Anda dilindungi dengan enkripsi tingkat militer dan tidak akan dibagikan kepada pihak ketiga.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Respon Cepat</h3>
+                    <p>Tim kepolisian merespon laporan dalam waktu 24 jam dan memberikan update status secara real-time.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Akses Mudah</h3>
+                    <p>Laporkan kejahatan dari mana saja menggunakan smartphone, tablet, atau komputer.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-user-secret"></i>
+                    <h3>Anonimitas</h3>
+                    <p>Pilihan untuk melaporkan secara anonim jika Anda merasa tidak aman mengungkapkan identitas.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-file-upload"></i>
+                    <h3>Upload Bukti</h3>
+                    <p>Upload foto, video, atau dokumen sebagai bukti untuk memperkuat laporan Anda.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Tracking Real-time</h3>
+                    <p>Pantau status laporan Anda secara real-time dari awal hingga selesai.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LaporanPolisi</h3>
+                    <p>Sistem pelaporan kepolisian modern yang aman, cepat, dan terpercaya.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Layanan</h4>
+                    <ul>
+                        <li><a href="#report">Laporkan Kejahatan</a></li>
+                        <li><a href="#track">Lacak Laporan</a></li>
+                        <li><a href="#">Bantuan Darurat</a></li>
+                        <li><a href="#">Kontak Kami</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Informasi</h4>
+                    <ul>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Tentang Kami</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontak Darurat</h4>
+                    <div class="emergency-contacts">
+                        <p><i class="fas fa-phone"></i> 110 (Polisi)</p>
+                        <p><i class="fas fa-ambulance"></i> 119 (Ambulans)</p>
+                        <p><i class="fas fa-fire"></i> 113 (Pemadam)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LaporanPolisi. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Masuk ke Akun</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Masuk</button>
+            </form>
+            <p class="modal-footer">
+                Belum punya akun? <a href="#" id="showRegister">Daftar di sini</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Daftar Akun Baru</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Nama Lengkap</label>
+                    <input type="text" id="regName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Nomor Telepon</label>
+                    <input type="tel" id="regPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="regRole">Daftar sebagai</label>
+                    <select id="regRole">
+                        <option value="citizen">Warga</option>
+                        <option value="police">Petugas Polisi</option>
+                    </select>
+                </div>
+                <div class="form-group" id="policeFields" style="display: none;">
+                    <label for="regBadge">Nomor Badge</label>
+                    <input type="text" id="regBadge">
+                    <label for="regDept">Departemen</label>
+                    <input type="text" id="regDept">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Daftar</button>
+            </form>
+            <p class="modal-footer">
+                Sudah punya akun? <a href="#" id="showLogin">Masuk di sini</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Sistem Pelaporan Kepolisian</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Admin Navigation -->
+    <nav class="admin-navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Admin Dashboard</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#reports" class="nav-link">Laporan</a>
+                <a href="#officers" class="nav-link">Petugas</a>
+                <a href="#analytics" class="nav-link">Analitik</a>
+                <div class="nav-user">
+                    <div class="user-info">
+                        <span id="adminName"></span>
+                        <button class="btn btn-outline" id="adminLogout">Keluar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="admin-section active">
+        <div class="container">
+            <div class="section-header">
+                <h2>Dashboard Overview</h2>
+                <p>Ringkasan statistik dan aktivitas terbaru</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="totalReports">0</div>
+                        <div class="stat-label">Total Laporan</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="pendingReports">0</div>
+                        <div class="stat-label">Menunggu</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="investigationReports">0</div>
+                        <div class="stat-label">Sedang Diselidiki</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="resolvedReports">0</div>
+                        <div class="stat-label">Selesai</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-row">
+                <div class="chart-container">
+                    <h3>Laporan per Kategori</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Laporan per Prioritas</h3>
+                    <canvas id="priorityChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Reports -->
+            <div class="recent-reports">
+                <h3>Laporan Terbaru</h3>
+                <div class="reports-table" id="recentReportsTable">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reports Section -->
+    <section id="reports" class="admin-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Manajemen Laporan</h2>
+                <p>Kelola dan pantau semua laporan masuk</p>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="statusFilter">Status:</label>
+                    <select id="statusFilter">
+                        <option value="">Semua Status</option>
+                        <option value="pending">Menunggu</option>
+                        <option value="under_investigation">Sedang Diselidiki</option>
+                        <option value="resolved">Selesai</option>
+                        <option value="closed">Ditutup</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="categoryFilter">Kategori:</label>
+                    <select id="categoryFilter">
+                        <option value="">Semua Kategori</option>
+                        <option value="theft">Pencurian</option>
+                        <option value="assault">Penganiayaan</option>
+                        <option value="fraud">Penipuan</option>
+                        <option value="vandalism">Vandalisme</option>
+                        <option value="domestic_violence">KDRT</option>
+                        <option value="traffic_violation">Pelanggaran Lalu Lintas</option>
+                        <option value="drug_related">Narkoba</option>
+                        <option value="cyber_crime">Kejahatan Cyber</option>
+                        <option value="missing_person">Orang Hilang</option>
+                        <option value="other">Lainnya</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="priorityFilter">Prioritas:</label>
+                    <select id="priorityFilter">
+                        <option value="">Semua Prioritas</option>
+                        <option value="urgent">Mendesak</option>
+                        <option value="high">Tinggi</option>
+                        <option value="medium">Sedang</option>
+                        <option value="low">Rendah</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="searchInput">Cari:</label>
+                    <input type="text" id="searchInput" placeholder="ID, judul, atau deskripsi...">
+                </div>
+                <button class="btn btn-primary" id="applyFilters">Terapkan Filter</button>
+            </div>
+
+            <!-- Reports Table -->
+            <div class="reports-table-container">
+                <table class="reports-table" id="reportsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Judul</th>
+                            <th>Kategori</th>
+                            <th>Prioritas</th>
+                            <th>Status</th>
+                            <th>Tanggal</th>
+                            <th>Petugas</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportsTableBody">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Officers Section -->
+    <section id="officers" class="admin-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Manajemen Petugas</h2>
+                <p>Kelola data petugas kepolisian</p>
+            </div>
+            
+            <div class="officers-grid" id="officersGrid">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section id="analytics" class="admin-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Analitik & Laporan</h2>
+                <p>Statistik dan tren pelaporan</p>
+            </div>
+            
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>Trend Bulanan</h3>
+                    <canvas id="monthlyTrendChart"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h3>Distribusi Geografis</h3>
+                    <canvas id="geographicChart"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h3>Waktu Respon Rata-rata</h3>
+                    <div class="response-time-stats" id="responseTimeStats">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Detail Modal -->
+    <div id="reportDetailModal" class="modal">
+        <div class="modal-content large">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <h2>Detail Laporan</h2>
+                <div class="report-actions">
+                    <button class="btn btn-outline" id="assignOfficerBtn">Tugaskan Petugas</button>
+                    <button class="btn btn-primary" id="updateStatusBtn">Update Status</button>
+                </div>
+            </div>
+            <div class="modal-body" id="reportDetailContent">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Assign Officer Modal -->
+    <div id="assignOfficerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Tugaskan Petugas</h2>
+            <form id="assignOfficerForm">
+                <div class="form-group">
+                    <label for="officerSelect">Pilih Petugas:</label>
+                    <select id="officerSelect" required>
+                        <option value="">Pilih Petugas</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="assignmentNote">Catatan Penugasan:</label>
+                    <textarea id="assignmentNote" rows="3" placeholder="Catatan untuk petugas..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Tugaskan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Update Status Modal -->
+    <div id="updateStatusModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Update Status Laporan</h2>
+            <form id="updateStatusForm">
+                <div class="form-group">
+                    <label for="newStatus">Status Baru:</label>
+                    <select id="newStatus" required>
+                        <option value="pending">Menunggu</option>
+                        <option value="under_investigation">Sedang Diselidiki</option>
+                        <option value="resolved">Selesai</option>
+                        <option value="closed">Ditutup</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="statusNote">Catatan:</label>
+                    <textarea id="statusNote" rows="3" placeholder="Catatan perubahan status..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Update Status</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
