@@ -40,10 +40,15 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Database connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/police_reports', {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-});
+try {
+  mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/police_reports', {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+  });
+  console.log("✅ Connected to MongoDB");
+} catch (err) {
+  console.error("❌ MongoDB not connected, continue without database");
+}
 
 // Socket.io for real-time updates
 io.on('connection', (socket) => {
